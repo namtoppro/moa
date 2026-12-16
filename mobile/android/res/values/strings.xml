@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">모아 프리뷰</string>
+    <string name="copied">클립보드에 복사했어요.</string>
+    <string name="copy_failed">클립보드에 복사하지 못했어요.</string>
+    <string name="export_done">대화와 기억을 JSON 파일로 저장했어요.</string>
+    <string name="export_failed">파일을 저장하지 못했어요. 저장 위치와 남은 공간을 확인해 주세요.</string>
+    <string name="picker_missing">기기의 파일 선택 창을 열지 못했어요.</string>
+</resources>

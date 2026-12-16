@@ -1,0 +1,63 @@
+{
+  "name": "moa-preview",
+  "private": true,
+  "version": "0.1.0-preview.1",
+  "type": "module",
+  "engines": {
+    "node": "26.x",
+    "npm": ">=12 <13"
+  },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3628",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3628",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests examples integrations mobile/web --max-warnings 0",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "node tests/browser.mjs",
+    "test:gateway": "node tests/gateway-ui.mjs",
+    "test:local": "node tests/local-ai.mjs",
+    "format": "prettier --write src tests integrations mobile/web next.config.ts",
+    "build:phone": "node mobile/web/build.mjs",
+    "test:phone": "node tests/phone.mjs",
+    "build:android": "bash mobile/android/build.sh",
+    "test:budget": "node tests/ai-budget.mjs",
+    "example:route": "tsx examples/route.ts"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.2",
+    "@wllama/wllama": "4.0.0",
+    "lucide-react": "1.92.0",
+    "next": "16.5.1",
+    "pretendard": "1.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.0.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "playwright": "1.66.0",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false
+  },
+  "license": "Apache-2.0",
+  "description": "Moa · Korean local-first chat, intent routing, personal memory and answer checks",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/namtoppro/moa.git"
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<defs>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78e4f2"/><stop offset=".47" stop-color="#71abff"/><stop offset="1" stop-color="#7350e9"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2=".7" y2=".93"><stop stop-color="#ffc2bc"/><stop offset=".5" stop-color="#e892dc"/><stop offset="1" stop-color="#9161fc"/></linearGradient>
+ <linearGradient id="c" x1=".05" y1=".1" x2=".48" y2=".97"><stop stop-color="#bca9ff"/><stop offset=".52" stop-color="#9672fd"/><stop offset="1" stop-color="#6550ee"/></linearGradient>
+ <radialGradient id="s" cx=".5" cy=".55" r=".48"><stop stop-color="#4e2cd5"/><stop offset="1" stop-color="#6448e3" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M64 31C79 3 109 6 119 28c10 22-3 47-29 54L64 90 51 61Z" fill="url(#b)"/>
+<path d="M65 32C52 4 19 7 9 28-1 50 9 74 38 82l26 8 15-30Z" fill="url(#a)"/>
+<path d="M64 62c-20-4-37 11-36 27 1 19 19 31 36 31 21 0 36-16 36-33 0-18-20-29-36-25Z" fill="url(#c)"/>
+<path d="M64 31C54 49 49 55 46 64c-9 3-15 9-17 15 19 9 28 9 35 11 9-1 24-5 35-10-3-9-11-15-19-17Z" fill="url(#s)"/>
+<path d="M64 31c-10 12-15 25-14 36l14 14 14-14c2-10-4-24-14-36Z" fill="#8c59e5" opacity=".68"/>
+<path d="M29 79c8 5 21 7 35 11-1-11-6-20-17-26-9 2-15 9-18 15Z" fill="#6347ea" opacity=".68"/>
+<path d="M98 80c-11 5-21 7-34 10 1-11 7-21 17-27 10 4 14 9 17 17Z" fill="#8447dc" opacity=".75"/>
+<path d="M64 44c3 15 8 20 23 23-15 3-20 8-23 23-3-15-8-20-23-23 15-3 20-8 23-23Z" fill="white"/>
+</svg>

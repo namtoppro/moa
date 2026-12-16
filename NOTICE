@@ -1,0 +1,17 @@
+Moa Developer Preview
+Copyright 2026 Moa contributors
+
+The original code in this repository is licensed under the Apache License,
+Version 2.0. Third-party works retain their own licenses. Product names are
+used to identify routing candidates. They do not imply endorsement.
+
+DeepSeek Harness components (@deepseek-ai/cordis and @deepseek-ai/dsh-tools)
+are installed separately by npm under their own MIT licenses. The mobile
+build adapts a constructor check for WebKit and Chromium at bundle time.
+See mobile/web/build.mjs and integrations/dsh/README.md.
+
+The mobile build collects the JavaScript dependency licenses in
+script.js.LEGAL.txt. Additional notices are in mobile/notices, including
+Pretendard and llama.cpp. The optional Android model is a Qwen3-0.6B
+quantization by Unsloth, obtained separately. Model weights and compiled
+apps are not included in this source release.
