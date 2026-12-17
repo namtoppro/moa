@@ -1,0 +1,37 @@
+name: Bug
+description: Something in the preview does not match the documented behavior.
+title: "Bug: "
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Use a synthetic question. Do not paste a real conversation, an exported vault, a key, or a personal server address.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, clicks, and the result you expected.
+      placeholder: |
+        1. npm ci --ignore-scripts && npm run build && npm start
+        2. Choose the travel example, send it, then send a short follow-up.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node version (`node -v`), npm version, OS, and whether this is the web app or an Android/iOS build.
+      placeholder: Node 22.24.0, npm 10.9.9, Linux x86_64, web practice mode
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Privacy
+      options:
+        - label: This report has no real conversation, vault export, credential, token, or private server address.
+          required: true

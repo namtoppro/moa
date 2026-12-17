@@ -154,10 +154,14 @@ export async function gateway(
     // This read-only local check does not probe the providers. Refuse default
     // harness mirroring before any question leaves the app.
     const health = (await exchange(base, stop, key)) as Health | null
+    // `moa` is the public name of a loopback gateway you run yourself.
+    // `modutomation` is the earlier id and is still accepted. Neither name
+    // is a product, host, or account.
+    const service = health?.service
     if (
-      health?.service !== 'modutomation' ||
-      health.status !== 'ok' ||
-      health.harnesses?.mirrorMode !== 'off'
+      (service !== 'moa' && service !== 'modutomation') ||
+      health?.status !== 'ok' ||
+      health?.harnesses?.mirrorMode !== 'off'
     ) {
       throw new GatewayError('로컬 게이트웨이의 하네스 기록이 꺼져 있는지 확인해 주세요.')
     }

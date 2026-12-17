@@ -1,5 +1,7 @@
 # 개발 가이드
 
+[English](DEVELOPMENT.en.md) · [README](../README.ko.md)
+
 ## 질문 한 건이 지나가는 경로
 
 1. [분류와 기억 선택](../src/lib/intelligence.ts)이 현재 질문과 관련된 기억을 고릅니다. 이전 발화 정정, 같은 주제의 후속 질문, 실행 요청을 구분합니다.
@@ -9,13 +11,13 @@
 
 ## 로컬 실행
 
-Node.js 26과 npm 12가 필요합니다. 웹은 같은 컴퓨터의 `127.0.0.1:3628`에서 한 사람이 사용하는 환경을 전제로 합니다. 인터넷에 직접 노출하거나 여러 사용자가 서버를 공유하는 구성은 검증하지 않았습니다.
+Node.js 22 이상과 npm 10 이상이 필요합니다. Node에 들어 있는 npm이면 됩니다. npm 12는 필요 없습니다. `.nvmrc`는 22입니다. 웹은 같은 컴퓨터의 `127.0.0.1:3628`에서 한 사람이 사용하는 환경을 전제로 합니다. 인터넷에 직접 노출하거나 여러 사용자가 서버를 공유하는 구성은 검증하지 않았습니다.
 
 기본 실행은 [시작하기](../README.md#시작하기)를 따라 주세요. 연습 모드에서 서버로 보내는 채팅 질문은 없습니다. 설치 시에는 npm 패키지 다운로드가 필요합니다. Next.js 자체 텔레메트리를 끄려면 `NEXT_TELEMETRY_DISABLED=1`을 설정합니다.
 
 ### Ollama 사용하기
 
-같은 컴퓨터의 Ollama에 `qwen3:8b`가 설치되어 있고 로컬 서버가 실행 중일 때 아래처럼 실행합니다. 필요한 경우 먼저 `ollama pull qwen3:8b`로 모델을 받으세요. 이 예제는 macOS와 Linux 셸 기준입니다.
+같은 컴퓨터의 Ollama에 `qwen3:8b`가 설치되어 있고 로컬 서버가 실행 중일 때 아래처럼 실행합니다. 필요한 경우 먼저 `ollama pull qwen3:8b`로 모델을 받으세요. 디스크에서 약 5.2GB(Q4_K_M, 파라미터 8.19B)입니다. Ollama가 모델을 올릴 메모리도 필요합니다. 이 예제는 macOS와 Linux 셸 기준입니다. Windows에서는 WSL2 안에서 실행합니다.
 
 ```sh
 npm run build
@@ -36,7 +38,8 @@ MOA_PREVIEW_LOCAL_AI=on npm start
 
 사용 권한과 데이터 보관 범위를 확인한 어댑터만 연결하세요. 루프백 주소 제한은 모아에서 어댑터까지 적용됩니다. 어댑터가 다른 서버에 전달하는 데이터나 그 서버의 보관 기간은 운영자가 별도로 관리합니다.
 
-- `GET /v1/health`에서 `service=modutomation`, `status=ok`, `harnesses.mirrorMode=off`를 확인합니다.
+- `GET /v1/health`는 `{"service":"moa","status":"ok","harnesses":{"mirrorMode":"off"}}`를 반환해야 합니다. `moa`는 직접 띄운 루프백 프로세스의 이름입니다. 설치할 제품이나 계정이 아닙니다. 예전 id `modutomation`도 그대로 받습니다.
+- 요청 헤더 `X-Modutomation-Account`는 이번 호출의 업체 id(`adot`, `eeum`, `talktalk`)입니다. `X-Modutomation-No-Fallback`은 항상 `true`이며, 업체를 바꾸지 말라는 뜻입니다. 헤더 이름은 예전 내부 id에서 왔습니다. 그 이름으로 된 외부 서비스에 접속하지 않습니다.
 - **자동 배정 → 서비스 연결**을 선택하면 질문마다 내용과 후보를 보여 줍니다. 확인 후 `POST /v1/chat/completions`로 보냅니다. 질문마다 새 세션을 만들며 대화 전체를 전송하지 않습니다.
 - 후보가 둘로 표시된 경우 첫 요청이 HTTP 502 또는 503이면 두 번째 후보로 한 차례 더 보낼 수 있습니다. 연결이 끊기거나 결과를 확인하지 못하면 다시 보내지 않습니다.
 
@@ -65,7 +68,7 @@ python3 -B mobile/android/tests/privacy_test.py
 - `npm run test:gateway`는 자체 로컬 서버와 합성 응답을 사용합니다. 실제 계정과 키는 필요 없습니다.
 - 웹 기본값을 확인하려면 위의 선택적 환경 변수를 설정하지 않은 채 한 터미널에서 `npm start`를 실행하고 다른 터미널에서 `npm run test:e2e`를 실행합니다. 기본 경로에서 게이트웨이 전송이 거절되는지도 검사합니다.
 - 모델을 선택한 서버에서는 `npm run test:local`로 합성 대화의 기억 정정과 모델 호출을 확인합니다.
-- [모바일 가이드](../mobile/README.md)에 Android 및 iOS 빌드와 검증 방법이 있습니다. 두 Android 빌드를 모두 마친 뒤 `python3 -B tests/release-artifacts.py`로 웹·앱 파일을 검사할 수 있습니다.
+- [모바일 가이드](../mobile/README.md)에 Android 및 iOS 빌드와 검증 방법이 있습니다. Android 경량판은 Linux x86_64(WSL2 포함)와 macOS에서 빌드됩니다. 두 Android 빌드를 모두 마친 뒤 `python3 -B tests/release-artifacts.py`로 웹·앱 파일을 검사할 수 있습니다.
 
 ## 변경 제안
 

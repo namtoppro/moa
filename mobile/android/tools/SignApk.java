@@ -16,7 +16,7 @@ import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 import static java.nio.file.StandardCopyOption.ATOMIC_MOVE;
 import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 
-/** Local debug signer for the macOS/JDK 21 build. Never use this key for releases. */
+/** Local debug signer for a JDK 21 build. Never use this key for releases. */
 public final class SignApk {
     private static final String ALIAS = "androiddebugkey";
     private static final int MIN_SDK = 28;

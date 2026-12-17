@@ -1,65 +1,117 @@
-<p align="center"><img src="public/moa.svg" width="72" alt="모아"></p>
+<p align="center"><img src="public/moa.svg" width="72" alt="Moa"></p>
 
-# 모아 · Moa
+# Moa
 
-**질문을 분류하고, 이전 대화에서 필요한 기억을 골라 쓰고, 답변을 검산하는 한국어 채팅 앱입니다.** 웹, Android, iOS에서 실행할 수 있습니다.
+[한국어](README.ko.md)
 
-Korean local-first chat with intent routing, personal memory, and arithmetic and time checks. The developer preview runs without a provider account or API key.
+**Moa classifies a question, pulls the memory that question needs from earlier chats, and checks arithmetic and time in the answer.** It runs on the web, Android, and iOS.
 
-**개발자 프리뷰 0.1.0-preview.1** · [실행 방법](#시작하기) · [모바일 빌드](mobile/README.md) · [하네스](integrations/dsh/README.md) · [개발 가이드](docs/DEVELOPMENT.md) · [Apache 2.0](LICENSE)
+Korean local-first chat with intent routing, personal memory, and arithmetic and time checks. The developer preview runs with no provider account, API key, or model.
+
+**Developer preview 0.1.0-preview.1** · [Run it](#start) · [Android](#android) · [Development](docs/DEVELOPMENT.en.md) · [Contributing](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
 <p align="center">
-  <img src="docs/images/home.png" width="30%" alt="모바일 시작 화면과 질문 예시">
-  <img src="docs/images/vault.png" width="30%" alt="서울에서 부산으로 가는 여행의 인원을 4명으로 정정한 개인 볼트">
-  <img src="docs/images/check.png" width="30%" alt="직접 입력한 37,500원과 계산 결과 38,000원의 차이를 표시하는 검산 화면">
+  <img src="docs/images/home.png" width="30%" alt="Phone start screen with example questions">
+  <img src="docs/images/vault.png" width="30%" alt="Personal vault after correcting a Seoul to Busan trip to four people">
+  <img src="docs/images/check.png" width="30%" alt="Check screen showing a typed 37,500 won against a calculated 38,000 won">
 </p>
 
-화면은 합성 예시로 촬영했습니다. 서비스 이름은 배정 후보를 나타냅니다. 검산 화면의 오답은 테스트를 위해 직접 입력했습니다.
+The screenshots are staged. Service names are routing candidates. The wrong amount on the check screen was typed in on purpose.
 
-## 시작하기
+## Start
 
-Node.js 26과 npm 12를 준비합니다. 저장소에 모델 파일은 들어 있지 않습니다. 연습 모드에는 모델이 필요 없습니다.
+You need **Node.js 22 or newer** and **npm 10 or newer**. The npm bundled with Node is enough. Node 22 ships with npm 10, and Node 24 and Node 26 ship with npm 11. You do not need npm 12.
+
+Install Node from [nodejs.org](https://nodejs.org/) or with [nvm](https://github.com/nvm-sh/nvm) (`nvm install`, then `nvm use` — this repo’s `.nvmrc` is `22`). The repo does not contain model files. Practice mode does not need one.
 
 ```sh
 git clone https://github.com/namtoppro/moa.git
 cd moa
 npm ci --ignore-scripts
+npm test
 npm run example:route
 npm run build
 npm start
 ```
 
-브라우저에서 [http://127.0.0.1:3628](http://127.0.0.1:3628)을 엽니다. 코드를 바꿔 가며 실행할 때는 빌드와 시작 명령 대신 `npm run dev`를 사용합니다.
+Open [http://127.0.0.1:3628](http://127.0.0.1:3628). While you are changing code, use `npm run dev` instead of `build` and `start`.
 
-`example:route`는 [열차 질문 예제](examples/route.ts)를 분류하고 DeepSeek Harness의 도구에 `train`만 넘깁니다. 초기 설정에서는 톡톡박사를 추천하고 에이닷올을 다음 후보로 표시합니다. 실제 열차 조회나 서비스 호출은 일어나지 않습니다.
+`npm test` runs the unit tests. `example:route` classifies the [train example](examples/route.ts) and passes only `train` into the DeepSeek Harness tool. With the stock rules it recommends 톡톡박사 (Talktalk) and lists 에이닷올 (A.Dot) next. It does not look up a train or call a service.
 
-## 첫 대화에서 확인할 것
+`npm run lint`, `npm run typecheck`, and `npm run test:budget` are the rest of the local check. See [docs/DEVELOPMENT.en.md](docs/DEVELOPMENT.en.md).
 
-1. **여행 계획** 예시를 보내고 “네 명으로 바꿔”라고 입력합니다.
-2. **새 대화**에서 **기차 찾기**를 보냅니다. 배정 근거에서 여행 인원이 4명으로 바뀌었는지, 어떤 기억이 반영됐는지 확인합니다.
-3. **내 볼트**에서 인원 옆의 눈 모양을 누릅니다. 새 대화에서는 해당 기억이 자동으로 포함되지 않습니다.
-4. “12500 * 3 + 500은 얼마야?”를 보내고 배정 근거에서 답변을 직접 기록합니다. 37,500을 넣으면 검산값 38,000과 차이가 표시됩니다. 직접 평가를 남기면 그 점수가 우선합니다.
+## Try this first
 
-## 어디에서 처리하나요?
+The example chips fill the box. They do not send until you press Send (보내기) or Enter.
 
-| 경로 | 배정과 답변 |
+1. Choose **여행 계획** (travel plan) and send it. Then send “네 명으로 바꿔” (“change it to four people”).
+2. Start **새 대화** (new chat) and send **기차 찾기** (find a train). In **배정 근거** (why this assignment), confirm the party size is 4 and which memory was used.
+3. Open **내 볼트** (my vault) and press the eye next to the party size. A new chat should no longer include that memory on its own.
+4. Send “12500 * 3 + 500은 얼마야?” and, in the assignment details, record the answer yourself. Typing 37,500 shows the gap from the checked value 38,000. A rating you enter yourself wins over the automatic check.
+
+## Where the work happens
+
+| Path | Assignment and answer |
 | --- | --- |
-| 웹 기본값 | 브라우저에서 규칙을 실행하고 예시 답변을 표시합니다. 대화 원문을 서버에 보내지 않습니다. |
-| 웹 로컬 AI | 선택하면 로컬 서버가 하네스를 실행하고 같은 컴퓨터의 Ollama Qwen3 8B로 답합니다. |
-| 모바일 | 앱 안에서 하네스를 실행합니다. 연습 모드, Android 기기 모델, 지원되는 iPhone의 기기 모델 중 사용할 수 있는 경로로 답합니다. |
-| 개발용 연결 | 별도로 설정한 루프백 게이트웨이에만 연결할 수 있습니다. 기본값은 꺼짐입니다. 외부 전송 전에 내용과 후보를 확인합니다. |
+| Web, default | The browser runs the rules and shows a practice answer. The conversation text is not sent to a server. |
+| Web, local AI | Optional. The local server runs the harness and answers with Ollama’s Qwen3 8B on this computer. The `qwen3:8b` download is about **5.2 GB** (Q4_K_M). |
+| Mobile | The app runs the harness on the device. It answers with practice text, the Android on-device model, or Apple Foundation Models on a supported iPhone. |
+| Dev connection | Optional loopback gateway you run yourself. Off unless you set it. Confirm the text and the candidate before anything leaves the machine. |
 
-이 프리뷰에는 에이닷올·톡톡박사·이음큐브 계정 로그인, 웹 채팅 자동 조작, 외부 오류 제보 기능이 없습니다. 각 업체와 독립된 프로젝트입니다. 다른 서비스에 연결하려면 직접 사용할 권한이 있는 인터페이스를 준비해야 합니다. [합성 게이트웨이 시험](tests/gateway-ui.mjs)으로 실제 계정 없이 전송 확인과 대체 경로를 검증할 수 있습니다.
+This preview has no A.Dot, Talktalk, or E-um Cube account login, no browser automation of those products, and no external error reporting. It is independent of those companies. To connect another service, bring an interface you are allowed to use. The [synthetic gateway test](tests/gateway-ui.mjs) checks the confirm-and-send path without a real account.
 
-## 기록과 평가
+### Local AI (optional)
 
-- 대화와 평가는 현재 브라우저나 앱의 개인 볼트에 저장됩니다. 다른 기기와 자동으로 동기화되지 않습니다. 기록을 내보내면 암호화되지 않은 JSON 사본이 생깁니다.
-- 기기 오류 로그에는 시각, 오류 종류, 해당 시 서비스 식별자만 남습니다. 앱을 사용할 때 7일이 지난 기록을 정리합니다.
-- 10개 분야별 10문항의 [초기 점수](src/lib/benchmark.ts)에 이 기기에서 쌓인 평가를 반영합니다. 초기값은 한 차례 비교에서 얻은 배정 참고값입니다. 최신 서비스 성능 순위를 보증하지 않습니다.
-- 검산은 [산술](src/lib/check-math.ts)과 [날짜·시간](src/lib/check-time.ts) 중 규칙으로 확인 가능한 범위에만 적용됩니다. 애매한 질문과 연습용 예시 답변은 자동 채점에서 제외합니다.
+Practice mode is the default and needs no model. To answer with a local model:
 
-## 개발에 참여하기
+1. Install [Ollama](https://ollama.com/).
+2. `ollama pull qwen3:8b` — about 5.2 GB on disk. Leave enough free memory for Ollama to load that model.
+3. Keep Ollama running, then:
 
-[개발 가이드](docs/DEVELOPMENT.md)에서 구성, 모드 설정, 테스트 방법을 확인할 수 있습니다. 이슈에는 합성 질문과 재현 절차를 적어 주세요. 실제 대화, 내보낸 볼트, 비밀값은 올리지 마세요.
+```sh
+npm run build
+MOA_PREVIEW_LOCAL_AI=on npm start
+```
 
-프로젝트 코드는 [Apache License 2.0](LICENSE)을 따릅니다. 외부 라이브러리, 글꼴, 모델은 각각의 라이선스를 따릅니다. [고지 및 출처](NOTICE)
+If the server cannot find `qwen3:8b` at `127.0.0.1:11434`, the app stays in practice mode. The model does not look up live trains. See [.env.example](.env.example).
+
+### Loopback gateway (optional)
+
+Off by default. It is not a product you install. The health check expects JSON `{"service":"moa","status":"ok","harnesses":{"mirrorMode":"off"}}`. The older id `modutomation` is still accepted. Request headers are documented in the [development guide](docs/DEVELOPMENT.en.md#loopback-gateway).
+
+## Android
+
+The debug APK builds on **Linux x86_64** (including Ubuntu on WSL2) and **macOS** (Apple Silicon and Intel). You need Python 3, `curl`, `tar`, `zip`, and `unzip`. JDK 21 is downloaded into `.local/` on the first run, or set `JAVA_HOME` to a JDK 21 you already have. The first build creates a random debug key at `.local/phone-signing/debug.p12`. It is only for local install. The same key is required to upgrade that install. Do not commit it.
+
+Linux on ARM is not supported: the pinned `aapt2` binary is x86_64. Native Windows (PowerShell or Git Bash) is not supported, because debug signing uses POSIX file permissions. On Windows, use WSL2 and run the commands below inside the Linux filesystem.
+
+Light build (no on-device model):
+
+```sh
+MOA_LIGHT=1 bash mobile/android/prepare.sh
+MOA_LIGHT=1 npm run build:android
+```
+
+That writes `dist/android/Moa-Light.apk` (package `kr.moa.preview`, Android 9 or newer). A second build with the same commands reuses the cached tools.
+
+Build with the on-device model (Qwen3-0.6B Q4_K_M, about **397 MB**, 396,705,472 bytes):
+
+```sh
+bash mobile/android/prepare.sh
+npm run build:android
+```
+
+That writes `dist/android/Moa.apk`. The weight file is downloaded to `.local/models/` and is not in Git. iOS still needs a Mac with Xcode. See [mobile/ios/README.md](mobile/ios/README.md) and [mobile/README.md](mobile/README.md).
+
+## Records
+
+- Chats and ratings stay in the browser or app vault on this device. They are not synced. An export is an unencrypted JSON copy.
+- The on-device error log keeps a timestamp, an error kind, and a service id when there is one. It is not sent to a server. Entries older than 7 days are dropped while you use the app.
+- Scores start from a [fixed table](src/lib/benchmark.ts) and then include ratings on this device. The starting numbers are routing hints from one comparison, not a current product ranking.
+- Checks cover [arithmetic](src/lib/check-math.ts) and [dates and times](src/lib/check-time.ts) when a rule can decide. Ambiguous questions and practice answers are not auto-scored.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [development guide](docs/DEVELOPMENT.en.md). In an issue, use a synthetic question and the steps to reproduce it. Do not post a real conversation, an exported vault, or a secret.
+
+Code in this repository is [Apache License 2.0](LICENSE). Libraries, fonts, and models keep their own licenses. [Notices](NOTICE)

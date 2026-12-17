@@ -1,0 +1,25 @@
+name: Feature or documentation
+description: Suggest a change that helps someone run or understand the preview.
+title: "Feature: "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard to do today? Synthetic examples only.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Privacy
+      options:
+        - label: This request has no real conversation, vault export, credential, token, or private server address.
+          required: true
