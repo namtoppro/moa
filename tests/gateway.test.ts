@@ -5,7 +5,7 @@ import { test, type TestContext } from 'node:test'
 import { configuredProviders, gateway } from '../src/lib/gateway.ts'
 import type { Provider } from '../src/lib/types.ts'
 
-const healthy = { service: 'modutomation', status: 'ok', harnesses: { mirrorMode: 'off' } }
+const healthy = { service: 'moa', status: 'ok', harnesses: { mirrorMode: 'off' } }
 const reply = (provider: Provider, content = '합성 답변') => ({
   provider,
   choices: [{ message: { role: 'assistant', content } }],
@@ -110,6 +110,18 @@ test('sends one message, pins each service, isolates sessions and limits credent
   }
   assert.equal(ids.size, 4)
   assert.deepEqual(paths, Array(4).fill(['GET /v1/health', 'POST /v1/chat/completions']).flat())
+})
+
+test('legacy gateway id modutomation is still accepted', async (t) => {
+  const paths = await local(t, (req, res) => {
+    if (req.url === '/v1/health') {
+      res.end(JSON.stringify({ ...healthy, service: 'modutomation' }))
+      return
+    }
+    res.end(JSON.stringify(reply('adot')))
+  })
+  assert.deepEqual(await gateway('adot', '질문'), { ok: true, text: '합성 답변' })
+  assert.deepEqual(paths, ['GET /v1/health', 'POST /v1/chat/completions'])
 })
 
 test('unknown mirroring settings or active harness stop before sending the question', async (t) => {

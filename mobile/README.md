@@ -1,5 +1,7 @@
 # 모아 프리뷰 · 모바일
 
+[English commands](../README.md#android) · [English development guide](../docs/DEVELOPMENT.en.md#android-and-ios)
+
 Android와 iPhone에서 연습 모드로 배정, 기억, 검산을 확인할 수 있다. 별도 계정이나 실행 중인 PC 서버는 필요 없다. 화면에 표시되는 서비스 이름은 하네스가 추천한 대상이다. 앱이 해당 서비스에 질문을 보내거나 대화를 불러오지 않는다.
 
 | 대상 | 답변 생성 | 빌드 결과 |
@@ -10,7 +12,7 @@ Android와 iPhone에서 연습 모드로 배정, 기억, 검산을 확인할 수
 
 ## 시작하기
 
-저장소 루트에서 Node.js 26, npm 12로 실행한다. 아래 검사는 Android SDK나 모델 파일 없이 Chromium에서 합성 질문을 사용한다. Playwright용 Chromium이 이미 있다면 브라우저 설치 단계는 생략한다. 다른 Chromium을 쓰려면 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`에 실행 파일 경로를 지정한다.
+저장소 루트에서 Node.js 22 이상, npm 10 이상으로 실행한다. Node에 들어 있는 npm이면 된다. 아래 검사는 Android SDK나 모델 파일 없이 Chromium에서 합성 질문을 사용한다. Playwright용 Chromium이 이미 있다면 브라우저 설치 단계는 생략한다. 다른 Chromium을 쓰려면 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`에 실행 파일 경로를 지정한다. Chrome이 `/usr/bin/google-chrome`이면 그 경로를 넣으면 된다.
 
 ```sh
 npm ci --ignore-scripts
@@ -23,7 +25,9 @@ MOA_LIGHT=1 npm run test:phone
 
 ## Android 빌드
 
-스크립트는 Apple Silicon Mac용이다. Python 3, zip, unzip과 기본 셸 도구가 필요하다. Android 9 이상을 대상으로 하며 최신 WebView를 권장한다. 처음에는 모델을 내려받지 않는 경량판으로 시작할 수 있다.
+Linux x86_64(WSL2의 Ubuntu 포함)와 macOS(Apple Silicon, Intel)에서 빌드한다. Python 3, curl, tar, zip, unzip이 필요하다. Android 9 이상을 대상으로 하며 최신 WebView를 권장한다. 처음에는 모델을 내려받지 않는 경량판으로 시작한다.
+
+Linux ARM은 고정해 둔 aapt2가 x86_64 바이너리라 빌드할 수 없다. Windows의 PowerShell이나 Git Bash도 지원하지 않는다. 디버그 서명이 POSIX 파일 권한을 쓰기 때문이다. Windows에서는 WSL2(x86_64) 리눅스 파일 시스템 안에서 같은 명령을 실행한다.
 
 ```sh
 MOA_LIGHT=1 bash mobile/android/prepare.sh
@@ -38,7 +42,7 @@ npm run build:android
 npm run test:phone
 ```
 
-- 준비 단계에서 Temurin JDK 21, Android 빌드 도구와 API 36 참조 파일을 `.local`에 저장한다. 내려받은 파일의 SHA-256을 확인한다. 기존 도구를 사용하려면 `JAVA_HOME`과 `ANDROID_JAR`를 지정한다.
+- 준비 단계에서 이 컴퓨터용 Temurin JDK 21, Android 빌드 도구와 API 36 참조 파일을 `.local`에 저장한다. 내려받은 파일의 SHA-256을 확인한다. Linux에서는 Linux용 aapt2를, Mac에서는 macOS용 aapt2를 받는다. 기존 JDK 21을 쓰려면 `JAVA_HOME`을, 기존 플랫폼 jar를 쓰려면 `ANDROID_JAR`를 지정한다.
 - 두 APK는 패키지 이름이 `kr.moa.preview`로 같다. 서명은 로컬 개발용이며 같은 설치를 업데이트하려면 같은 서명이 필요하다. 모델과 서명 파일은 Git에 올리지 않는다.
 - 기기 AI는 [Unsloth Qwen3-0.6B Q4_K_M](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF)과 [wllama](https://github.com/ngxson/wllama)를 사용한다. 입력은 선택된 기억을 합해 1,600자 이내이며 Android의 출력 한도는 160토큰이다.
 

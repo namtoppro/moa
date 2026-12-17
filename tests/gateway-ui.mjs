@@ -28,7 +28,7 @@ async function mock(req, res) {
   res.setHeader('Content-Type', 'application/json')
   if (req.method === 'GET' && req.url === '/v1/health') {
     return res.end(
-      JSON.stringify({ service: 'modutomation', status: 'ok', harnesses: { mirrorMode: 'off' } }),
+      JSON.stringify({ service: 'moa', status: 'ok', harnesses: { mirrorMode: 'off' } }),
     )
   }
   if (req.method !== 'POST' || req.url !== '/v1/chat/completions') return res.writeHead(404).end()
