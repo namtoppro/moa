@@ -41,7 +41,9 @@ test('equal unanswered topics share traffic, and rechecking a preview is stable'
 })
 test('ratings apply to the matching subject, eligibility is a hard constraint, and terminal failures stop fallback', async () => {
   const first = await observe([], '오늘 날씨 어때?', 'A', 60)
-  const next = prepare([first], 'other', '서울 날씨 어때?', 'gateway')
+  // The turn id is also the exploration seed. Pin it so a close-alternative
+  // draw cannot fail this check. The next test covers that draw.
+  const next = prepare([first], 'other', '서울 날씨 어때?', 'gateway', Date.now(), 'same-topic')
   assert.equal(next.plan.provider, first.plan.provider)
   const film = prepare([first], 'other', '영화 추천해 줘', 'gateway')
   assert.notEqual(film.plan.topic, first.plan.topic)
@@ -63,7 +65,7 @@ test('ratings apply to the matching subject, eligibility is a hard constraint, a
   assert.deepEqual(actual, [filtered.provider])
   const rerated = rateAnswer(first, 0)
   assert.notEqual(
-    prepare([rerated], 'other', '내일 날씨 어때?', 'gateway').plan.provider,
+    prepare([rerated], 'other', '내일 날씨 어때?', 'gateway', Date.now(), 'same-topic').plan.provider,
     first.plan.provider,
   )
 })
